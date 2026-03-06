@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Button from "../components/Button";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../security/authContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -22,7 +24,13 @@ function Login() {
     }
 
     alert(`username: ${username} \n password: ${password}`);
-    navigate("/dashboard");
+
+    if(login(username, password)){
+      navigate("/dashboard");
+    }else{
+      alert("Invalid credentials")
+    }
+
   };
 
   return (

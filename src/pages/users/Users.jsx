@@ -1,16 +1,15 @@
 import { Outlet } from "react-router-dom";
 
-
 function Users() {
-    return(
-        <div>
-            <h1>Users</h1>
-            < hr />
-            <div>
-                <Outlet />
-            </div>
-        </div>
-    )
+  return (
+    <div className="material-card">
+      <h1>Módulo de Gestión de Usuarios</h1>
+      <hr style={{ margin: '20px 0' }} />
+      
+      {}
+      <Outlet /> 
+    </div>
+  );
 }
 
 export default Users;

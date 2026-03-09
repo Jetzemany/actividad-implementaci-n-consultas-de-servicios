@@ -5,32 +5,31 @@ import { useAuth } from "../security/authContext";
 
 function Login() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login } = useAuth(); 
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
-    // validar que username no este vacio
-    if( username === "" || null){
+  
+  const handleLogin = async () => {
+   
+    if (!username.trim()) {
         alert("Username is required");
         return;
     }
-
-    // validar que password no este vacio
-    if(password === "" || null){
+    if (!password.trim()) {
         alert("Password is required");
         return;
     }
 
-    alert(`username: ${username} \n password: ${password}`);
+   
+    const isLogged = await login(username, password);
 
-    if(login(username, password)){
+    if (isLogged) {
       navigate("/dashboard");
-    }else{
-      alert("Invalid credentials")
+    } else {
+      alert("Invalid credentials");
     }
-
   };
 
   return (
@@ -40,21 +39,20 @@ function Login() {
         <input
           type="text"
           placeholder="Username"
-          onChange={(event) => {
-            setUsername(event.target.value);
-          }}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
         />
       </div>
       <div>
         <input
           type="password"
           placeholder="Password"
-          onChange={(event) => {
-            setPassword(event.target.value);
-          }}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
       </div>
 
+      {}
       <Button text="Login" action={handleLogin} type="primary" />
     </div>
   );

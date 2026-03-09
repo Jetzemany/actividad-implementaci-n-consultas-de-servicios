@@ -1,13 +1,10 @@
-import { Navigate } from "react-router-dom";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
-
-function ProtectedRoutes({ isAllowed = false }){
-    if(!isAllowed){
-        return <Navigate to="/login" />
+function ProtectedRoutes({ isAllowed, children }) {
+    if (!isAllowed) {
+        return <Navigate to="/login" />;
     }
-
-    return <Outlet />
+    return children ? children : <Outlet />;
 }
 
 export default ProtectedRoutes;
